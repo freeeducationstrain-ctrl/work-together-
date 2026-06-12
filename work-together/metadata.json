@@ -1,0 +1,6 @@
+{
+  "name": "Work Together",
+  "description": "Work Together instant email sign-up and rewards app. Earn rewards by watching partner ads.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

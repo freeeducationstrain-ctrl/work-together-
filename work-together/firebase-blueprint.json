@@ -1,0 +1,54 @@
+{
+  "entities": {
+    "user": {
+      "title": "UserProfile",
+      "description": "Work Together User Profile",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "lastLoginAt": { "type": "string" },
+        "balance": { "type": "number" },
+        "totalEarned": { "type": "number" },
+        "tasksCompleted": { "type": "number" },
+        "accountAgeDays": { "type": "number" },
+        "withdrawalEligibleDate": { "type": "string" },
+        "currentStreak": { "type": "number" },
+        "lastTaskDate": { "type": "string" },
+        "dailyTasksCompleted": { "type": "number" },
+        "referralCode": { "type": "string" },
+        "referredBy": { "type": "string" },
+        "deviceId": { "type": "string" },
+        "instantSignUp": { "type": "boolean" },
+        "companyName": { "type": "string" },
+        "supportPhone": { "type": "string" }
+      },
+      "required": ["email", "createdAt", "balance", "totalEarned", "tasksCompleted", "accountAgeDays", "withdrawalEligibleDate", "currentStreak", "deviceId", "instantSignUp", "companyName", "supportPhone"]
+    },
+    "withdrawal": {
+      "title": "Withdrawal",
+      "description": "Withdrawal request record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string" },
+        "paymentAccount": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "amount", "paymentMethod", "paymentAccount", "date", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "user",
+      "description": "Stores user profile configurations with balances and streak rules"
+    },
+    "/users/{userId}/withdrawals/{withdrawalId}": {
+      "schema": "withdrawal",
+      "description": "Tracks withdrawal history requests and processing statuses"
+    }
+  }
+}
